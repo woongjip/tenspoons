@@ -3,75 +3,107 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../lib/site';
 import { fmtDate } from '../lib/util';
-const acts = await getCollection('activities');
-const ccaf = acts.find((a) => a.id === 'festival-ccaf');
-const hello = acts.filter((a) => a.data.category === 'workshop' && /Hello/.test(a.data.title)).sort((a, b) => b.data.sort - a.data.sort)[0];
-const prod = acts.filter((a) => a.data.category === 'production').sort((a, b) => b.data.sort - a.data.sort)[0];
-const notices = (await getCollection('notices')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
-const cards = [
-  { label: 'Festival', title: '춘천공연예술제', text: '매년 8월 춘천의 주요 공연장에서 여는 순수 공연예술축제. 2002년 춘천무용축제로 시작했습니다.', img: ccaf?.data.images[0], href: site.links.ccaf, ext: true },
-  { label: 'Workshop', title: 'Hello 프로젝트', text: '장애인의 예술 창작을 위한 공동제작 워크숍. 발표회와 배리어프리 전시로 이어지고 있습니다.', img: hello?.data.images[0], href: '/workshop', ext: false },
-  { label: 'Production', title: '공연 제작', text: '이효석 3부작 <메밀꽃 필 무렵>, <산협>을 비롯한 연극·무용·음악 공연을 만듭니다.', img: prod?.data.images[0], href: '/production', ext: false },
-];
+
+// 홈 화면 주요 프로젝트: 활동 중 '홈 화면에 강조'가 켜진 것 (편집기에서 바꿀 수 있음)
+const LABEL: Record<string, string> = { festival: 'FESTIVAL', production: 'PRODUCTION', workshop: 'WORKSHOP', exhibition: 'EXHIBITION', film: 'FILM', market: 'MARKET', video: 'VIDEO' };
+const KO: Record<string, string> = { festival: '축제', production: '공연 제작', workshop: '워크숍', exhibition: '전시', film: '영화', market: '마켓', video: '영상' };
+const PAGE: Record<string, string> = { festival: '/festival', production: '/production', workshop: '/workshop', exhibition: '/projects', film: '/projects', market: '/projects', video: '/video' };
+const acts = (await getCollection('activities')).sort((a, b) => b.data.sort - a.data.sort);
+const featured = acts.filter((a) => a.data.featured).sort((a, b) => a.data.order - b.data.order);
+const more = acts.filter((a) => !a.data.featured && a.data.images.length && !featured.some((f) => f.data.category === a.data.category && f.data.category !== 'festival'))
+  .filter((a, i, arr) => arr.findIndex((x) => x.data.category === a.data.category) === i).slice(0, 4);
+const plain = (s: string) => s.replace(/[*_#>\[\]()!]/g, '').replace(/\s+/g, ' ').trim();
+const excerpt = (s: string) => { const t = plain(s); return t.length > 110 ? t.slice(0, 108) + '…' : t; };
+const notices = (await getCollection('notices')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 4);
 const [l1, l2] = site.slogan.split('\n');
 ---
 <Base>
   <section class="hero">
     <img class="hero-img" src={site.heroImage} alt={site.heroCaption} fetchpriority="high" />
-    <div class="hero-shade"></div>
-    <div class="wrap hero-in">
-      <p class="eyebrow">Ten Spoons Association, Inc.</p>
-      <h1>{l1}<br /><span>{l2}</span></h1>
-      <div class="btns">
-        <a class="btn light" href="/about">텐스푼 소개</a>
-        <a class="btn ghost-light" href={site.links.ccaf} target="_blank" rel="noopener">춘천공연예술제</a>
-      </div>
+    <div class="hero-in">
+      <h1>{l1}<br />{l2}</h1>
+      <p>{site.nameEn}</p>
     </div>
   </section>
 
-  <section class="section"><div class="wrap">
-    <div class="section-head"><h2>주요 사업</h2><a class="more" href="/festival">활동 전체 보기</a></div>
-    <div class="cards">
-      {cards.map((c) => (
-        <a class="card" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
-          <div class="card-img">{c.img && <img src={c.img} alt="" loading="lazy" />}</div>
-          <span class="chip">{c.label}</span>
-          <h3>{c.title}</h3>
-          <p>{c.text}</p>
-        </a>
-      ))}
-    </div>
-  </div></section>
+  <header class="sh"><h2>주요 프로젝트</h2><p>Main Project</p></header>
+  {featured.map((a, i) => (
+    <section class:list={['split', { r: i % 2 === 1 }]}>
+      <div class="tx">
+        <p class="k">{LABEL[a.data.category]} · {a.data.year}</p>
+        <h3>{a.data.homeTitle ?? a.data.title}</h3>
+        {a.data.kind && <p class="en">{a.data.kind}</p>}
+        <hr />
+        <p class="desc">{a.data.summary ?? excerpt(a.body ?? '')}</p>
+        <div class="bt">
+          {a.data.links.slice(0, 2).map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}
+          <a class="btn" href={a.data.category === "production" ? "/production" : `${PAGE[a.data.category]}#${a.id}`}>자세히 보기</a>
+        </div>
+      </div>
+      <div class="im">{a.data.images[0] && <img src={a.data.images[0]} alt={a.data.title} loading={i ? 'lazy' : 'eager'} />}</div>
+    </section>
+  ))}
 
-  <section class="section spirit"><div class="wrap narrow">
-    <p class="eyebrow">十匙一飯</p>
-    <p class="big">무대 스태프는 기술과 장비를, 기획자는 공연기획을, 홍보 전문가는 홍보를, 공연단체는 무대를 채울 공연을. 각자 한 숟가락씩 보태 만든 축제가 텐스푼의 시작입니다.</p>
-    <div class="btns"><a class="btn light" href="/support">후원하기</a></div>
-  </div></section>
+  <header class="sh"><h2>더 많은 활동</h2><p>More Projects</p></header>
+  <section class="wrap moreg">
+    {more.map((a) => (
+      <a href={`${PAGE[a.data.category]}#${a.id}`}>
+        <img src={a.data.images[0]} alt="" loading="lazy" />
+        <b>{a.data.title}</b>
+        <span>{KO[a.data.category]} · {a.data.year}</span>
+      </a>
+    ))}
+  </section>
+  <p class="all"><a class="btn" href="/festival">모든 프로젝트 보기</a></p>
 
-  <section class="section"><div class="wrap">
-    <div class="section-head"><h2>공지사항</h2><a class="more" href="/notice">전체 보기</a></div>
+  <section class="wrap trust">
+    <a href="/notice#disclosure"><b>공익법인 공시</b><span>해마다 결산서류를 공개합니다</span></a>
+    <a href="/notice#disclosure"><b>기부금 사용 내역</b><span>모금액과 쓰임을 투명하게 알립니다</span></a>
+    <a href="/support"><b>후원하기</b><span>지정기부금단체 · 연말정산 소득공제</span></a>
+  </section>
+
+  <section class="wrap news">
+    <div class="section-head"><h2>공지사항</h2><a class="more-link" href="/notice">전체 보기 →</a></div>
     <ul class="list">
       {notices.map((n) => <li><a href={`/notice/${n.id}`}><span class="t">{n.data.title}</span><span class="d">{fmtDate(n.data.date)}</span></a></li>)}
     </ul>
-  </div></section>
+  </section>
 </Base>
 <style>
-  .hero { position: relative; min-height: min(78vh, 760px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--c-navy); }
+  .hero { position: relative; height: min(78vh, 680px); min-height: 420px; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; background: #222; }
   .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,34,56,.15) 0%, rgba(11,34,56,.75) 100%); }
-  .hero-in { position: relative; padding-bottom: clamp(48px, 8vw, 104px); width: 100%; }
-  .hero h1 { font-size: clamp(28px, 3.8vw, 54px); max-width: 30ch; margin: 0; }
-  .hero h1 span { opacity: .85; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 36px); }
-  .card { text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
-  .card-img { aspect-ratio: 4/3; overflow: hidden; background: var(--c-navy); margin-bottom: 12px; }
-  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
-  .card:hover img { transform: scale(1.04); }
-  .card h3 { font-family: var(--serif-ko); font-weight: 600; font-size: 28px; margin: 0; letter-spacing: -0.04em; }
-  .card p { margin: 0; color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
-  .card:hover h3 { text-decoration: underline; }
-  .spirit { background: var(--c-deep); color: #fff; }
-  .spirit .big { font-family: var(--serif-ko); font-size: clamp(22px, 2.6vw, 34px); line-height: 1.55; letter-spacing: -0.03em; margin: 0; }
-  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .hero::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+  .hero-in { position: relative; z-index: 1; padding: 0 var(--gutter); }
+  .hero h1 { font-size: clamp(20px, 2.6vw, 34px); font-weight: 600; line-height: 1.65; margin: 0 0 18px; letter-spacing: -0.02em; }
+  .hero p { margin: 0; opacity: .85; font-size: 15px; letter-spacing: .08em; }
+  .sh { text-align: center; padding: clamp(64px, 8vw, 100px) var(--gutter) 44px; }
+  .sh::before { content: ''; display: block; width: 36px; height: 2px; background: var(--ink); margin: 0 auto 32px; }
+  .sh h2 { margin: 0; } .sh p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .split { display: grid; grid-template-columns: 1fr 1.4fr; min-height: 480px; }
+  .split.r { grid-template-columns: 1.4fr 1fr; } .split.r .tx { order: 2; }
+  .tx { background: var(--soft); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 56px clamp(24px, 4vw, 64px); }
+  .im { background: #ddd; } .im img { width: 100%; height: 100%; object-fit: cover; }
+  .k { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--accent); margin: 0 0 12px; }
+  .tx h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 0; letter-spacing: -0.03em; }
+  .tx .en { color: #666; margin: 6px 0 0; }
+  .tx hr { width: 100%; max-width: 420px; border: 0; border-top: 1px solid var(--ink); margin: 22px 0; }
+  .desc { color: #555; line-height: 1.85; margin: 0 0 24px; max-width: 36ch; white-space: pre-line; }
+  .bt { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .moreg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .moreg a { text-decoration: none; } .moreg img { aspect-ratio: 4/3; object-fit: cover; width: 100%; background: #ddd; }
+  .moreg b { display: block; margin-top: 12px; font-size: 17px; } .moreg span { color: var(--muted); font-size: 13px; }
+  .moreg a:hover b { text-decoration: underline; }
+  .all { text-align: center; margin: 40px 0 0; }
+  .trust { margin-top: clamp(64px, 8vw, 100px); display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .trust a { background: var(--soft); padding: 40px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+  .trust a + a { border-left: 1px solid #e2e2e2; }
+  .trust b { font-size: 19px; } .trust span { color: #666; font-size: 14px; }
+  .trust a:hover b { color: var(--accent); }
+  .news { margin-top: clamp(64px, 8vw, 100px); }
+  .more-link { font-weight: 600; font-size: 15px; text-decoration: none; }
+  @media (max-width: 860px) {
+    .split, .split.r { grid-template-columns: 1fr; min-height: 0; }
+    .split .tx, .split.r .tx { order: 2; } .im { aspect-ratio: 4/3; }
+    .moreg { grid-template-columns: 1fr 1fr; } .trust { grid-template-columns: 1fr; } .trust a + a { border-left: 0; border-top: 1px solid #e2e2e2; }
+  }
 </style>

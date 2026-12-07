@@ -1,39 +1,32 @@
 /*
-  CCAF 브랜드 컬러 (고유색, 매년 동일 — 포스터 색과 무관하게 유지)  · 2026-12 A안 '로고 블루'로 변경
-  ─ 주색   소양 네이비  #0B2238  호수의 밤, 공연이 시작되는 어둠. 글자·로고·진한 면
-  ─ 기능색 CCAF 블루   #0068B7  공식 로고 심볼 색. '예매' 버튼(흰 글자), 링크·포커스
-  ─ 보조   깊은 호수   #0B3D5C  어두운 섹션 배경
-  ─ 바탕   안개 흰색   #F2F4F5  차가운 물안개빛 흰색 (따뜻한 미색은 쓰지 않음)
-  ─ 중립   soft · hair · muted — 모두 네이비에서 파생
-  사용 비율 가이드: 바탕 60 · 네이비 35 · 블루 5. 블루는 예매·링크에만.
-  로고: 공식 로고 그대로(심볼 #0068B7, 글자 #595757). 어두운 바탕은 _w, 사진 위는 _ww(전체 흰색). 색 변경·변형 금지.
-  포스터·공연 사진은 이 색 체계 '안에' 액자처럼 놓이고, 사이트 색을 바꾸지 않는다.
-  서체: 제목 Noto Serif KR(한글) + Instrument Serif(영문·숫자), 본문 Pretendard.
-  선은 가늘게(hair), 상자 대신 여백으로 구획한다.
+  사단법인 텐스푼 디자인 (2026-12 A안: 기존 텐스푼 홈페이지 모습을 다듬어 유지)
+  ─ 바탕 흰색, 면은 연회색 #F5F5F5, 글자 #222
+  ─ 포인트 텐스푼 로고 블루 #0068B7 (버튼 선·링크·작은 머리글에만)
+  ─ 사진과 글을 좌우로 번갈아 놓는 구성, 가운데 정렬 제목 + 영문 부제
+  ─ 서체: Pretendard 하나로 (명조 쓰지 않음)
+  춘천공연예술제(ccaf.or.kr)와 디자인을 맞추지 않는다. 춘천공연예술제는 텐스푼 프로젝트 중 하나.
 */
 :root {
-  --c-navy: #0b2238;
-  --c-deep: #0b3d5c;
-  --c-blue: #0068b7; /* 공식 로고 심볼 색 */
-  --c-paper: #f2f4f5;
-
-  --ink: var(--c-navy);
-  --paper: var(--c-paper);
+  --c-blue: #0068b7;
+  --c-navy: #222;
+  --c-deep: #333;
+  --ink: #222;
+  --paper: #ffffff;
   --accent: var(--c-blue);
   --accent-ink: #ffffff;
-  --accent2: var(--c-deep);
+  --accent2: #333;
   --hl: var(--c-blue);
-  --soft: color-mix(in srgb, var(--ink) 6%, var(--paper));
-  --line: var(--ink);
-  --hair: color-mix(in srgb, var(--ink) 16%, transparent);
-  --muted: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --soft: #f5f5f5;
+  --line: #222;
+  --hair: #e6e6e6;
+  --muted: #777;
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --serif: 'Instrument Serif', 'Noto Serif KR', 'Nanum Myeongjo', serif;
-  --serif-ko: 'Noto Serif KR', 'Nanum Myeongjo', serif;
-  --display: var(--serif);
+  --serif: var(--sans);
+  --serif-ko: var(--sans);
+  --display: var(--sans);
   --gutter: clamp(16px, 3.2vw, 40px);
-  --max: 1440px;
-  --header: 60px;
+  --max: 1280px;
+  --header: 68px;
 }
 
 * { box-sizing: border-box; }
@@ -56,7 +49,7 @@ a:hover { text-decoration-thickness: 2px; }
 .narrow { max-width: 860px; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair); }
+.site-header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid var(--hair); }
 .bar { height: var(--header); display: flex; align-items: stretch; padding: 0 0 0 var(--gutter); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
 .brand-logo { height: 36px; width: auto; }
@@ -64,7 +57,7 @@ a:hover { text-decoration-thickness: 2px; }
 .gnb ul { list-style: none; margin: 0; padding: 0; }
 .gnb, .gnb > ul { display: flex; height: 100%; }
 .gnb-item { position: relative; display: flex; }
-.gnb-top { font: inherit; font-weight: 700; font-size: 15px; background: none; border: 0; padding: 0 16px; cursor: pointer; color: var(--ink); text-decoration: none; display: flex; align-items: center; font-weight: 600; }
+.gnb-top { font: inherit; font-weight: 600; font-size: 15px; background: none; border: 0; padding: 0 16px; cursor: pointer; color: var(--ink); text-decoration: none; display: flex; align-items: center; font-weight: 600; }
 .gnb-top:hover, .gnb-item.show .gnb-top, .gnb-item:hover .gnb-top, .gnb-top[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .gnb-sub { position: absolute; top: 100%; left: 0; min-width: 200px; background: var(--paper); border: 1px solid var(--hair); padding: 6px 0; display: none; }
 .gnb-item:hover .gnb-sub, .gnb-item.show .gnb-sub, .gnb-item:focus-within .gnb-sub { display: block; }
@@ -74,8 +67,8 @@ a:hover { text-decoration-thickness: 2px; }
 .bar-actions { display: flex; align-items: stretch; }
 .lang { font-weight: 600; font-size: 14px; letter-spacing: .06em; text-decoration: none; padding: 0 16px; display: flex; align-items: center; }
 .lang:hover { background: var(--soft); }
-.btn-ticket { background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 800; padding: 0 24px; font-size: 15px; white-space: nowrap; display: flex; align-items: center; }
-.btn-ticket:hover { background: var(--ink); color: var(--paper); }
+.btn-ticket { background: transparent; color: var(--accent); text-decoration: none; font-weight: 700; padding: 0 28px 0 16px; font-size: 15px; white-space: nowrap; display: flex; align-items: center; }
+.btn-ticket:hover { text-decoration: underline; text-underline-offset: 6px; }
 .menu-toggle { display: none; width: var(--header); border: 0; background: none; position: relative; cursor: pointer; }
 .menu-toggle span { position: absolute; left: 18px; right: 18px; height: 2px; background: var(--ink); transition: transform .2s; }
 .menu-toggle span:first-child { top: 25px; } .menu-toggle span:last-child { top: 33px; }
@@ -90,7 +83,7 @@ a:hover { text-decoration-thickness: 2px; }
   .gnb-item { display: block; border-bottom: 1px solid var(--hair); padding: 16px 0; }
   .gnb-top { padding: 0; font-size: 13px; pointer-events: none; background: none !important; color: var(--muted) !important; border: 0; letter-spacing: .08em; text-decoration: none !important; }
   .gnb-sub { position: static; display: grid !important; grid-template-columns: 1fr 1fr; border: 0; padding: 6px 0 0; background: none; }
-  .gnb-sub a { font-size: 20px; font-family: var(--serif-ko); font-weight: 600; padding: 6px 0; border: 0; }
+  .gnb-sub a { font-size: 19px; font-weight: 600; padding: 6px 0; border: 0; }
   .gnb-sub a:hover { background: none; text-decoration: underline; }
   .gnb-flat li { border-bottom: 1px solid var(--line); }
   .gnb-flat .gnb-top { pointer-events: auto; color: var(--ink) !important; font-size: 22px; padding: 14px 0; }
@@ -98,23 +91,29 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 560px) { .lang { display: none; } .btn-ticket { padding: 0 16px; } }
 
 /* ---------- Typography ---------- */
-h1, h2 { font-family: var(--serif-ko); font-weight: 600; line-height: 1.2; letter-spacing: -0.04em; margin: 0 0 .5em; }
+h1, h2 { font-family: var(--sans); font-weight: 700; line-height: 1.3; letter-spacing: -0.03em; margin: 0 0 .5em; }
 h3 { line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 .5em; font-weight: 700; font-size: 20px; }
-h1 { font-size: clamp(40px, 6.4vw, 92px); line-height: 1.1; }
-h2 { font-size: clamp(26px, 3vw, 40px); }
-.eyebrow { font-weight: 600; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; margin: 0 0 18px; display: inline-flex; align-items: center; gap: 12px; }
+h1 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.3; }
+h2 { font-size: clamp(24px, 2.4vw, 30px); }
+.eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; margin: 0 0 18px; display: inline-flex; align-items: center; gap: 12px; }
 .eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; display: inline-block; }
-.lead { font-family: var(--serif-ko); font-size: clamp(19px, 1.8vw, 24px); line-height: 1.6; font-weight: 400; max-width: 40ch; letter-spacing: -0.03em; }
+.lead { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.8; font-weight: 400; max-width: 46ch; letter-spacing: -0.01em; }
 .display { font-family: var(--serif); font-weight: 400; line-height: .9; letter-spacing: -0.03em; }
 .display em, em.display { font-style: italic; }
 .num { font-variant-numeric: tabular-nums; }
 
 /* ---------- Page head ---------- */
-.page-head { padding: clamp(48px, 8vw, 120px) 0 clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--hair); }
-.page-head h1 { margin-bottom: 20px; max-width: 16ch; }
+.page-head { padding: clamp(56px, 7vw, 100px) 0 clamp(40px, 4vw, 56px); text-align: center; }
+.page-head::before { content: ''; display: block; width: 36px; height: 2px; background: var(--ink); margin: 0 auto 32px; }
+.page-head .eyebrow { order: 2; }
+.page-head .wrap { display: flex; flex-direction: column; align-items: center; }
+.page-head h1 { margin: 0 0 6px; order: 1; }
+.page-head .eyebrow { margin: 0; text-transform: none; letter-spacing: .02em; font-weight: 400; color: var(--muted); font-size: 14px; }
+.page-head .eyebrow::before { display: none; }
+.page-head .lead { order: 3; margin: 22px auto 0; text-align: center; color: #555; }
 .section { padding: clamp(56px, 8vw, 128px) 0; }
 .section + .section { border-top: 1px solid var(--hair); }
-.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; padding-bottom: 14px; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 32px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); flex-wrap: wrap; }
 .section-head h2 { margin: 0; }
 .more { font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
 .more::after { content: '→'; transition: transform .15s; }
@@ -125,7 +124,7 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.25em; }
 .prose h2 { margin-top: 2em; padding-top: 18px; border-top: 1px solid var(--hair); }
 .prose h3 { margin-top: 1.8em; }
-.prose blockquote { margin: 0 0 2em; padding: 4px 0 4px 28px; border-left: 1px solid var(--ink); font-family: var(--serif-ko); font-size: clamp(21px, 2vw, 26px); font-weight: 400; line-height: 1.6; letter-spacing: -0.03em; }
+.prose blockquote { margin: 0 0 2em; padding: 4px 0 4px 28px; border-left: 2px solid var(--accent); font-size: clamp(21px, 2vw, 26px); font-weight: 400; line-height: 1.6; letter-spacing: -0.03em; }
 .prose blockquote p { margin: 0; }
 .prose img { margin: 2em 0; width: 100%; }
 .prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.8em; font-size: 16px; border-top: 1px solid var(--line); }
@@ -143,10 +142,10 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 /* ---------- Buttons / chips ---------- */
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 0; }
 /* 버튼: 기본은 네이비, .ghost는 선만. 블루(.accent)는 예매 전용 */
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 700; font-size: 16px; border: 1px solid var(--ink); border-radius: 999px; transition: background .15s, color .15s; }
-.btn::after { content: '→'; transition: transform .15s; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 24px; background: transparent; color: var(--accent); text-decoration: none; font-weight: 700; font-size: 15px; border: 2px solid var(--accent); border-radius: 999px; transition: background .15s, color .15s; }
+.btn::after { content: none; }
 .btn:hover::after { transform: translateX(3px); }
-.btn:hover { background: transparent; color: var(--ink); }
+.btn:hover { background: var(--accent); color: #fff; }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--paper); }
 .btn.accent { background: var(--accent); color: var(--accent-ink); }
@@ -155,7 +154,7 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 .btn.light:hover { background: transparent; color: var(--paper); }
 .btn.ghost-light { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
 .btn.ghost-light:hover { background: #fff; color: var(--ink); border-color: #fff; }
-.chip { display: inline-block; font-size: 12px; font-weight: 600; padding: 0; line-height: 1.5; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+.chip { display: inline-block; font-size: 12px; font-weight: 700; padding: 0; line-height: 1.5; color: var(--accent); letter-spacing: .14em; text-transform: uppercase; }
 .notice-box { border-left: 2px solid var(--ink); background: var(--soft); padding: 18px 22px; font-weight: 600; margin: 0 0 40px; }
 
 /* ---------- Gallery ---------- */
@@ -170,7 +169,7 @@ h2 { font-size: clamp(26px, 3vw, 40px); }
 .perf:hover .perf-img { transform: scale(1.04); }
 .perf-body { padding: 16px 0 0; display: flex; flex-direction: column; gap: 2px; flex: 1; }
 .perf-body .chip { align-self: flex-start; }
-.perf h3 { margin: 6px 0 0; font-family: var(--serif-ko); font-weight: 600; font-size: 26px; line-height: 1.25; letter-spacing: -0.04em; }
+.perf h3 { margin: 6px 0 0; font-weight: 600; font-size: 26px; line-height: 1.25; letter-spacing: -0.04em; }
 .perf .artist { margin: 0; font-weight: 500; color: var(--muted); }
 .perf .meta { margin: 12px 0 0; font-size: 15px; line-height: 1.55; }
 .perf .meta .num { font-weight: 700; }
@@ -208,16 +207,16 @@ details.faq .a { padding: 0 0 24px; color: color-mix(in srgb, var(--ink) 82%, va
 details.faq .a p { margin: 0 0 .8em; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ink); color: var(--paper); padding: 64px 0 28px; font-size: 15px; }
-.site-footer a { color: var(--paper); }
+.site-footer { background: var(--soft); color: #555; padding: 56px 0 28px; font-size: 14px; margin-top: 40px; }
+.site-footer a { color: #333; }
 .footer-grid { display: grid; grid-template-columns: 1.3fr 1.6fr 1fr; gap: 40px; }
-.footer-logo { height: 46px; width: auto; }
+.footer-logo { height: 34px; width: auto; }
 .footer-org { height: 30px; width: auto; display: block; margin-top: 8px; }
 .footer-sub { font-size: 12px; opacity: .6; margin: 28px 0 0; }
-.footer-contact p { margin: 0 0 4px; opacity: .85; }
+.footer-contact p { margin: 0 0 4px; }
 .footer-social { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; align-content: start; font-weight: 700; }
 .footer-social a { text-decoration: none; } .footer-social a:hover { text-decoration: underline; }
-.footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--paper) 22%, transparent); font-size: 13px; opacity: .65; }
+.footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 13px; color: #888; }
 @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; } }
 
 /* 공연 카드 → 상세 페이지 */

@@ -11,6 +11,10 @@ images:
   - "/images/61cea95f4394e_1920.jpg"
   - "/images/61cea95f3c671_1920.jpg"
   - "/images/61cea95f399ba_1920.jpg"
+featured: true
+homeTitle: "공연 제작"
+summary: "이효석 3부작 <메밀꽃 필 무렵>, <산협>과\n현대무용 <댄스하우스> 등\n연극·무용·음악 공연을 제작했습니다."
+order: 3
 ---
 나귀의 시선으로 바라본 허생원과 동이의 갈등과 화해.
 

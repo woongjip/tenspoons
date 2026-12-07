@@ -107,7 +107,10 @@ content:
           - { name: label, label: 버튼 글자, type: string }
           - { name: url, label: 주소, type: string }
       - { name: images, label: 사진, type: image, list: true }
-      - { name: featured, label: 홈 화면에 강조, type: boolean, default: false }
+      - { name: featured, label: 홈 화면 주요 프로젝트로 보이기, type: boolean, default: false }
+      - { name: order, label: 홈 화면 순서 (작은 숫자가 위), type: number }
+      - { name: homeTitle, label: 홈 화면 제목 (짧게), type: string }
+      - { name: summary, label: 홈 화면 소개 문구 (2~3줄), type: text }
       - { name: body, label: 소개, type: rich-text }
 
   - name: pages

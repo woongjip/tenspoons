@@ -36,7 +36,7 @@ const jsonld = {
   <meta property="og:description" content={desc} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:url" content={canonical} />
-  <meta name="theme-color" content="#0b2238" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
@@ -44,9 +44,6 @@ const jsonld = {
   <link rel="sitemap" href="/sitemap.xml" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@400;600&display=swap" />
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 </head>
 <body>
@@ -74,7 +71,7 @@ const jsonld = {
       </nav>
       <div class="bar-actions">
         <a class="lang" href={lang === 'en' ? '/' : '/en'} lang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? '한국어' : 'EN'}</a>
-        <a class="btn-ticket" href={site.links.ccaf} target="_blank" rel="noopener">{lang === 'en' ? 'Festival' : '춘천공연예술제'}</a>
+        <a class="btn-ticket" href={lang === 'en' ? '/en#support' : '/support'}>{lang === 'en' ? 'Support' : '후원하기'}</a>
         <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
@@ -85,7 +82,7 @@ const jsonld = {
   <footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
-        <Logo class="footer-logo" variant="w" />
+        <Logo class="footer-logo" />
       </div>
       <div class="footer-contact">
         <p>{lang === 'en' ? site.contact.addressEn : site.contact.address}</p>

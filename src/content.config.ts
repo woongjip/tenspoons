@@ -27,7 +27,10 @@ const activities = defineCollection({
     award: opt,
     links: list(z.object({ label: str(), url: str() })),
     images: list(str()),
-    featured: bool,         // 홈 화면 주요 사업에 노출
+    featured: bool,         // 홈 화면 주요 프로젝트에 노출
+    order: num(100),
+    homeTitle: opt,         // 홈 화면에 쓸 짧은 제목
+    summary: opt,           // 홈 화면 소개 문구 (2~3줄)        // 홈 화면 순서 (작은 숫자가 위)
   }),
 });
 
