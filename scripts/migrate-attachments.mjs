@@ -21,11 +21,14 @@ await page.goto(`${BASE}/notice`, { waitUntil: 'networkidle' });
 // 가장 최근 글을 열고, '다음글'을 따라 끝까지 간다
 await page.getByText('공익법인 결산서류', { exact: false }).first().click();
 let ok = 0, fail = 0;
+const seen = new Set();
 for (let i = 0; i < 40; i++) {
-  await page.waitForSelector('.read-attachments, .read-content-next, [class*="read"]', { timeout: 15000 });
+  try { await page.waitForSelector('[class*="read"]', { timeout: 15000 }); } catch { break; }
   await page.waitForTimeout(800);
   const text = await page.locator('[class*="read"]').first().innerText();
   const title = text.split('\n').map((s) => s.trim()).filter((s) => s && s !== '목록' && s !== '수정 삭제')[0] || '';
+  if (seen.has(title)) break; // 마지막 글에서 '다음글'이 제자리로 돌아오면 끝
+  seen.add(title);
   const base = name(title);
   const items = page.locator('.read-attachments-item');
   const n = await items.count();
@@ -41,8 +44,7 @@ for (let i = 0; i < 40; i++) {
   if (!base) console.log('-', title, '(대상 아님)');
   const next = page.locator('.read-content-next');
   if (!(await next.count())) break;
-  await next.first().click();
-  await page.waitForLoadState('networkidle');
+  try { await next.first().click({ timeout: 5000 }); await page.waitForLoadState('networkidle'); } catch { break; }
 }
 await browser.close();
 console.log(`\n완료: 받음 ${ok}, 실패 ${fail}`);
