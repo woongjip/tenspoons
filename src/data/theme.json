@@ -1,0 +1,22 @@
+{
+  "accent": "#0068b7",
+  "ink": "#222222",
+  "paper": "#ffffff",
+  "panel": "#f5f5f5",
+  "muted": "#777777",
+  "footerBg": "#f5f5f5",
+  "footerInk": "#555555",
+  "bodyFont": "pretendard",
+  "headingFont": "pretendard",
+  "baseSize": 17,
+  "headingWeight": "700",
+  "radius": "pill",
+  "buttonStyle": "outline",
+  "maxWidth": "1280",
+  "logoHeight": 36,
+  "stickyHeader": true,
+  "headerCtaLabel": "후원하기",
+  "headerCtaUrl": "/support",
+  "showLang": true,
+  "customCss": ""
+}

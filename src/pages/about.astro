@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import History from '../components/History.astro';
 import { getEntry, render } from 'astro:content';
+import Blocks from '../components/Blocks.astro';
 import { site } from '../lib/site';
 const page = (await getEntry('pages', 'about'))!;
 const { Content } = await render(page);
@@ -30,6 +31,7 @@ const map = `https://map.naver.com/p/search/${encodeURIComponent('춘천하이�
       <dt>이메일</dt><dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
     </dl>
   </div></section>
+  <Blocks blocks={page.data.blocks} />
 </Base>
 <style>
   .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 96px); }

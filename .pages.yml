@@ -1,83 +1,739 @@
-# Pages CMS 설정 (https://app.pagescms.org 또는 tenspoons.kr/admin 에서 편집)
+# Pages CMS 설정 (tenspoons.kr/admin 에서 편집)
+# 홈 화면·새 페이지·소개 페이지는 같은 블록 목록을 쓴다. 블록을 바꾸면 src/components/Blocks.astro 도 함께 고친다.
 media:
   input: public/images
   output: /images
-
 content:
+  - name: theme
+    label: 🎨 디자인 (색·글꼴·모양)
+    type: file
+    path: src/data/theme.json
+    format: json
+    fields:
+      - name: accent
+        label: '포인트 색 (버튼·링크, 예 #0068b7)'
+        type: string
+      - name: ink
+        label: 글자 색
+        type: string
+      - name: paper
+        label: 바탕 색
+        type: string
+      - name: panel
+        label: 면 색 (연한 회색 상자)
+        type: string
+      - name: muted
+        label: 흐린 글자 색 (날짜·부제)
+        type: string
+      - name: footerBg
+        label: 맨 아래(푸터) 바탕 색
+        type: string
+      - name: footerInk
+        label: 맨 아래(푸터) 글자 색
+        type: string
+      - name: bodyFont
+        label: 본문 글꼴
+        type: select
+        options:
+          values:
+            - value: pretendard
+              label: Pretendard (기본, 고딕)
+            - value: noto-sans
+              label: 본고딕 Noto Sans KR
+            - value: ibm-plex
+              label: IBM Plex Sans KR
+            - value: gowun-dodum
+              label: 고운돋움
+            - value: noto-serif
+              label: 본명조 Noto Serif KR
+            - value: nanum-myeongjo
+              label: 나눔명조
+            - value: gowun-batang
+              label: 고운바탕
+      - name: headingFont
+        label: 제목 글꼴
+        type: select
+        options:
+          values:
+            - value: pretendard
+              label: Pretendard (기본, 고딕)
+            - value: noto-sans
+              label: 본고딕 Noto Sans KR
+            - value: ibm-plex
+              label: IBM Plex Sans KR
+            - value: gowun-dodum
+              label: 고운돋움
+            - value: noto-serif
+              label: 본명조 Noto Serif KR
+            - value: nanum-myeongjo
+              label: 나눔명조
+            - value: gowun-batang
+              label: 고운바탕
+            - value: black-han
+              label: 검은고딕 (굵은 제목용)
+      - name: baseSize
+        label: 본문 글자 크기 (14~22, 기본 17)
+        type: number
+      - name: headingWeight
+        label: 제목 굵기
+        type: select
+        options:
+          values:
+            - value: '400'
+              label: 보통
+            - value: '500'
+              label: 약간 굵게
+            - value: '600'
+              label: 굵게
+            - value: '700'
+              label: 아주 굵게 (기본)
+            - value: '800'
+              label: 가장 굵게
+      - name: radius
+        label: 모서리 모양
+        type: select
+        options:
+          values:
+            - value: pill
+              label: 알약 버튼 + 각진 사진 (기본)
+            - value: square
+              label: 모두 각지게
+            - value: soft
+              label: 살짝 둥글게
+            - value: round
+              label: 둥글게
+      - name: buttonStyle
+        label: 버튼 모양
+        type: select
+        options:
+          values:
+            - value: outline
+              label: 선만 (기본)
+            - value: solid
+              label: 색 채움
+      - name: maxWidth
+        label: 내용 최대 폭
+        type: select
+        options:
+          values:
+            - value: '1080'
+              label: 좁게 1080px
+            - value: '1280'
+              label: 보통 1280px (기본)
+            - value: '1440'
+              label: 넓게 1440px
+      - name: logoHeight
+        label: 로고 높이 (px, 기본 36)
+        type: number
+      - name: stickyHeader
+        label: 스크롤해도 맨 위 메뉴 고정
+        type: boolean
+      - name: headerCtaLabel
+        label: 오른쪽 위 강조 버튼 글자 (비우면 숨김)
+        type: string
+      - name: headerCtaUrl
+        label: 오른쪽 위 강조 버튼 주소
+        type: string
+      - name: showLang
+        label: EN(영문) 전환 링크 보이기
+        type: boolean
+      - name: customCss
+        label: 추가 CSS (고급 — 위 설정으로 안 되는 디자인)
+        type: code
+        options:
+          format: css
+  - name: menu
+    label: 🧭 메뉴
+    type: file
+    path: src/data/menu.json
+    format: json
+    fields:
+      - name: main
+        label: 맨 위 메뉴 (끌어서 순서 변경)
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: 메뉴 이름
+            type: string
+          - name: url
+            label: 주소 (하위 메뉴가 없을 때 이 주소로 바로 이동)
+            type: string
+          - name: children
+            label: 하위 메뉴
+            type: object
+            list: true
+            fields: &ref_0
+              - name: label
+                label: 이름
+                type: string
+              - name: url
+                label: 주소 (예 /about, https://…)
+                type: string
+      - name: footer
+        label: 맨 아래(푸터) 링크
+        type: object
+        list: true
+        fields: *ref_0
+      - name: en
+        label: 영문 페이지 메뉴
+        type: object
+        list: true
+        fields: *ref_0
+  - name: home
+    label: 🏠 홈 화면 (블록 추가·삭제·순서 변경)
+    type: file
+    path: src/data/home.json
+    format: json
+    fields:
+      - name: blocks
+        label: 홈 화면 블록 (위에서부터 순서대로)
+        type: block
+        list: true
+        blockKey: type
+        blocks: &ref_4
+          - name: hero
+            label: 큰 사진 + 문구 (첫 화면)
+            fields:
+              - name: image
+                label: 사진
+                type: image
+              - name: title
+                label: 문구 (줄바꿈 가능)
+                type: text
+              - name: subtitle
+                label: 작은 글자
+                type: string
+              - name: height
+                label: 높이
+                type: select
+                options:
+                  values:
+                    - value: small
+                      label: 낮게
+                    - value: medium
+                      label: 보통
+                    - value: large
+                      label: 높게
+                    - value: full
+                      label: 화면 가득
+              - name: align
+                label: 글자 정렬
+                type: select
+                options:
+                  values:
+                    - value: center
+                      label: 가운데
+                    - value: left
+                      label: 왼쪽
+                    - value: right
+                      label: 오른쪽
+              - name: overlay
+                label: 사진 어둡게 (0~90, 글자가 잘 보이게)
+                type: number
+              - name: buttons
+                label: 버튼
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: 버튼 글자
+                    type: string
+                  - name: url
+                    label: 연결 주소 (예 /support, https://…)
+                    type: string
+              - name: anchor
+                label: 바로가기 이름 (선택)
+                type: string
+              - name: hidden
+                label: 잠시 숨기기
+                type: boolean
+          - name: heading
+            label: 구역 제목
+            fields:
+              - name: title
+                label: 제목
+                type: string
+              - name: subtitle
+                label: 영문·작은 부제
+                type: string
+              - name: align
+                label: 정렬
+                type: select
+                options:
+                  values:
+                    - value: center
+                      label: 가운데
+                    - value: left
+                      label: 왼쪽
+                    - value: right
+                      label: 오른쪽
+              - &ref_1
+                name: background
+                label: 바탕
+                type: select
+                options:
+                  values:
+                    - value: none
+                      label: 없음
+                    - value: panel
+                      label: 연한 회색 면
+                    - value: accent
+                      label: 포인트 색
+                    - value: dark
+                      label: 어두운 색
+              - &ref_2
+                name: anchor
+                label: 바로가기 이름 (영문, 선택 — 메뉴에서 /주소#이름 으로 연결)
+                type: string
+              - &ref_3
+                name: hidden
+                label: 잠시 숨기기
+                type: boolean
+          - name: text
+            label: 글
+            fields:
+              - name: title
+                label: 제목 (선택)
+                type: string
+              - name: body
+                label: 본문
+                type: rich-text
+              - name: width
+                label: 폭
+                type: select
+                options:
+                  values:
+                    - value: narrow
+                      label: 좁게 (읽기 편함)
+                    - value: wide
+                      label: 넓게
+              - name: align
+                label: 정렬
+                type: select
+                options:
+                  values:
+                    - value: center
+                      label: 가운데
+                    - value: left
+                      label: 왼쪽
+                    - value: right
+                      label: 오른쪽
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: imageText
+            label: 사진 + 글 (좌우)
+            fields:
+              - name: image
+                label: 사진
+                type: image
+              - name: imageSide
+                label: 사진 위치
+                type: select
+                options:
+                  values:
+                    - value: right
+                      label: 오른쪽
+                    - value: left
+                      label: 왼쪽
+              - name: eyebrow
+                label: 작은 머리글 (예 WORKSHOP · 2023)
+                type: string
+              - name: title
+                label: 제목
+                type: string
+              - name: subtitle
+                label: 부제
+                type: string
+              - name: body
+                label: 설명
+                type: rich-text
+              - name: buttons
+                label: 버튼
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: 버튼 글자
+                    type: string
+                  - name: url
+                    label: 연결 주소 (예 /support, https://…)
+                    type: string
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: projects
+            label: 활동 목록 (자동)
+            fields:
+              - name: mode
+                label: 무엇을 보여줄까요
+                type: select
+                options:
+                  values:
+                    - value: featured
+                      label: 홈 화면 주요 프로젝트로 표시한 활동
+                    - value: perCategory
+                      label: 분류별 최신 1개씩
+                    - value: category
+                      label: 한 분류만
+                    - value: latest
+                      label: 최신 활동
+              - name: category
+                label: 분류 (한 분류만 고른 경우)
+                type: select
+                options:
+                  values:
+                    - value: festival
+                      label: 축제
+                    - value: production
+                      label: 공연 제작
+                    - value: workshop
+                      label: 워크숍
+                    - value: exhibition
+                      label: 전시
+                    - value: film
+                      label: 영화 상영
+                    - value: market
+                      label: 마켓
+                    - value: video
+                      label: 영상
+              - name: limit
+                label: 최대 개수
+                type: number
+              - name: style
+                label: 모양
+                type: select
+                options:
+                  values:
+                    - value: split
+                      label: 사진·글 좌우 번갈아 (크게)
+                    - value: grid
+                      label: 카드 격자
+              - name: columns
+                label: 카드 한 줄 개수
+                type: select
+                options:
+                  values:
+                    - value: '2'
+                      label: '2'
+                    - value: '3'
+                      label: '3'
+                    - value: '4'
+                      label: '4'
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: cards
+            label: 카드 (사진·제목·설명)
+            fields:
+              - name: items
+                label: 카드
+                type: object
+                list: true
+                fields:
+                  - name: image
+                    label: 사진
+                    type: image
+                  - name: title
+                    label: 제목
+                    type: string
+                  - name: text
+                    label: 설명
+                    type: string
+                  - name: url
+                    label: 연결 주소 (선택)
+                    type: string
+              - name: columns
+                label: 한 줄 개수
+                type: select
+                options:
+                  values:
+                    - value: '2'
+                      label: '2'
+                    - value: '3'
+                      label: '3'
+                    - value: '4'
+                      label: '4'
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: links
+            label: 바로가기 띠 (큰 글자 링크)
+            fields:
+              - name: items
+                label: 항목
+                type: object
+                list: true
+                fields:
+                  - name: title
+                    label: 제목
+                    type: string
+                  - name: text
+                    label: 설명
+                    type: string
+                  - name: url
+                    label: 연결 주소
+                    type: string
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: notices
+            label: 최근 공지 (자동)
+            fields:
+              - name: title
+                label: 제목
+                type: string
+              - name: count
+                label: 개수
+                type: number
+              - name: category
+                label: 분류만 (선택)
+                type: select
+                options:
+                  values:
+                    - value: 공지
+                      label: 공지
+                    - value: 공시
+                      label: 공시
+                    - value: 모집
+                      label: 모집
+                    - value: 후원
+                      label: 후원
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: gallery
+            label: 사진 모음
+            fields:
+              - name: title
+                label: 제목 (선택)
+                type: string
+              - name: images
+                label: 사진
+                type: image
+                list: true
+              - name: columns
+                label: 한 줄 개수
+                type: select
+                options:
+                  values:
+                    - value: '2'
+                      label: '2'
+                    - value: '3'
+                      label: '3'
+                    - value: '4'
+                      label: '4'
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: video
+            label: 유튜브 영상
+            fields:
+              - name: title
+                label: 제목 (선택)
+                type: string
+              - name: url
+                label: 유튜브 주소
+                type: string
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: buttons
+            label: 버튼 줄
+            fields:
+              - name: items
+                label: 버튼
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: 버튼 글자
+                    type: string
+                  - name: url
+                    label: 연결 주소
+                    type: string
+                  - name: style
+                    label: 모양
+                    type: select
+                    options:
+                      values:
+                        - value: outline
+                          label: 선
+                        - value: solid
+                          label: 색 채움
+              - name: align
+                label: 정렬
+                type: select
+                options:
+                  values:
+                    - value: center
+                      label: 가운데
+                    - value: left
+                      label: 왼쪽
+                    - value: right
+                      label: 오른쪽
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: html
+            label: HTML 넣기 (지도·외부 위젯 등, 고급)
+            fields:
+              - name: code
+                label: HTML 코드
+                type: code
+                options:
+                  format: html
+              - *ref_1
+              - *ref_2
+              - *ref_3
+          - name: spacer
+            label: 빈 공간
+            fields:
+              - name: size
+                label: 크기
+                type: select
+                options:
+                  values:
+                    - value: small
+                      label: 작게
+                    - value: medium
+                      label: 보통
+                    - value: large
+                      label: 크게
+              - name: hidden
+                label: 잠시 숨기기
+                type: boolean
   - name: settings
-    label: ⚙️ 기본 정보 (연락처·후원 계좌·첫 화면)
+    label: ⚙️ 기본 정보 (연락처·후원 계좌)
     type: file
     path: src/data/site.json
     format: json
     fields:
-      - { name: name, label: 법인명, type: string }
-      - { name: nameEn, label: 영문 법인명, type: string }
-      - { name: slogan, label: 첫 화면 문구 (두 줄, 줄바꿈으로 구분), type: text }
-      - { name: heroImage, label: 첫 화면 사진, type: image }
-      - { name: heroCaption, label: 첫 화면 사진 설명, type: string }
+      - name: name
+        label: 법인명
+        type: string
+      - name: nameEn
+        label: 영문 법인명
+        type: string
+      - name: heroImage
+        label: 공유 미리보기 기본 사진 (카카오톡·페이스북)
+        type: image
       - name: contact
         label: 연락처
         type: object
         fields:
-          - { name: address, label: 주소, type: string }
-          - { name: addressEn, label: 영문 주소, type: string }
-          - { name: phone, label: 전화, type: string }
-          - { name: email, label: 이메일, type: string }
-          - { name: bizNo, label: 사업자등록번호, type: string }
+          - name: address
+            label: 주소
+            type: string
+          - name: addressEn
+            label: 영문 주소
+            type: string
+          - name: phone
+            label: 전화
+            type: string
+          - name: email
+            label: 이메일
+            type: string
+          - name: bizNo
+            label: 사업자등록번호
+            type: string
       - name: donation
         label: 후원 계좌
         type: object
         fields:
-          - { name: bank, label: 은행, type: string }
-          - { name: account, label: 계좌번호, type: string }
-          - { name: holder, label: 예금주, type: string }
-          - { name: receiptForm, label: 기부금 영수증 신청서 파일, type: file }
+          - name: bank
+            label: 은행
+            type: string
+          - name: account
+            label: 계좌번호
+            type: string
+          - name: holder
+            label: 예금주
+            type: string
+          - name: receiptForm
+            label: 기부금 영수증 신청서 파일
+            type: file
       - name: links
         label: 링크
         type: object
         fields:
-          - { name: ccaf, label: 춘천공연예술제 홈페이지, type: string }
-          - { name: youtube, label: 유튜브, type: string }
-          - { name: helloArtbook, label: Hello 프로젝트 아트북, type: string }
-
+          - name: ccaf
+            label: 춘천공연예술제 홈페이지
+            type: string
+          - name: youtube
+            label: 유튜브
+            type: string
+          - name: helloArtbook
+            label: Hello 프로젝트 아트북
+            type: string
   - name: notices
     label: 📢 공지사항·공시
     type: collection
     path: src/content/notices
-    filename: "{year}-{month}-{day}-{primary}.md"
+    filename: '{year}-{month}-{day}-{primary}.md'
     view:
-      fields: [title, date, category]
+      fields:
+        - title
+        - date
+        - category
       primary: title
-      sort: [date]
-      default: { sort: date, order: desc }
+      sort:
+        - date
+      default:
+        sort: date
+        order: desc
     fields:
-      - { name: title, label: 제목, type: string, required: true }
-      - { name: date, label: 게시일, type: date, required: true }
-      - { name: pinned, label: 상단 고정, type: boolean, default: false }
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: date
+        label: 게시일
+        type: date
+        required: true
+      - name: pinned
+        label: 상단 고정
+        type: boolean
+        default: false
       - name: category
         label: 분류
         type: select
-        description: "'공시'를 고르면 공지사항 아래 '공익법인 공시' 목록에 따로 모입니다"
+        description: '''공시''를 고르면 공지사항 아래 ''공익법인 공시'' 목록에 따로 모입니다'
         options:
-          values: [공지, 공시, 모집, 후원]
+          values:
+            - 공지
+            - 공시
+            - 모집
+            - 후원
       - name: attachments
         label: 첨부파일
         type: object
         list: true
         fields:
-          - { name: label, label: 파일 이름 (화면에 보이는 이름), type: string }
-          - { name: file, label: 파일, type: file }
-      - { name: body, label: 본문, type: rich-text }
-
+          - name: label
+            label: 파일 이름 (화면에 보이는 이름)
+            type: string
+          - name: file
+            label: 파일
+            type: file
+      - name: body
+        label: 본문
+        type: rich-text
   - name: activities
     label: 🎭 활동 (축제·공연·워크숍·전시·영상)
     type: collection
     path: src/content/activities
-    filename: "{fields.category}-{fields.year}-{primary}.md"
+    filename: '{fields.category}-{fields.year}-{primary}.md'
     view:
-      fields: [title, category, year]
+      fields:
+        - title
+        - category
+        - year
       primary: title
-      default: { sort: sort, order: desc }
+      default:
+        sort: sort
+        order: desc
     fields:
       - name: category
         label: 분류
@@ -85,50 +741,149 @@ content:
         required: true
         options:
           values:
-            - { value: festival, label: 축제 }
-            - { value: production, label: 공연 제작 }
-            - { value: workshop, label: 워크숍 }
-            - { value: exhibition, label: 전시 }
-            - { value: film, label: 영화 상영 }
-            - { value: market, label: 마켓 }
-            - { value: video, label: 영상 }
-      - { name: year, label: 연도 (표시용 — 예 2023 / 2019-2021 / 2002-현재), type: string, required: true }
-      - { name: sort, label: 정렬용 연도 (숫자, 큰 숫자가 위), type: number }
-      - { name: title, label: 제목, type: string, required: true }
-      - { name: kind, label: 종류 (예 연극, 무용, 장애인창작공연예술워크숍), type: string }
-      - { name: credit, label: 연출·안무·참여 예술가, type: string }
-      - { name: venue, label: 장소, type: string }
-      - { name: award, label: 수상·선정, type: string }
+            - value: festival
+              label: 축제
+            - value: production
+              label: 공연 제작
+            - value: workshop
+              label: 워크숍
+            - value: exhibition
+              label: 전시
+            - value: film
+              label: 영화 상영
+            - value: market
+              label: 마켓
+            - value: video
+              label: 영상
+      - name: year
+        label: 연도 (표시용 — 예 2023 / 2019-2021 / 2002-현재)
+        type: string
+        required: true
+      - name: sort
+        label: 정렬용 연도 (숫자
+        큰 숫자가 위): null
+        type: number
+      - name: title
+        label: 제목
+        type: string
+        required: true
+      - name: kind
+        label: 종류 (예 연극
+        무용: null
+        장애인창작공연예술워크숍): null
+        type: string
+      - name: credit
+        label: 연출·안무·참여 예술가
+        type: string
+      - name: venue
+        label: 장소
+        type: string
+      - name: award
+        label: 수상·선정
+        type: string
       - name: links
         label: 링크 버튼
         type: object
         list: true
         fields:
-          - { name: label, label: 버튼 글자, type: string }
-          - { name: url, label: 주소, type: string }
-      - { name: images, label: 사진, type: image, list: true }
-      - { name: featured, label: 홈 화면 주요 프로젝트로 보이기, type: boolean, default: false }
-      - { name: order, label: 홈 화면 순서 (작은 숫자가 위), type: number }
-      - { name: homeTitle, label: 홈 화면 제목 (짧게), type: string }
-      - { name: summary, label: 홈 화면 소개 문구 (2~3줄), type: text }
-      - { name: body, label: 소개, type: rich-text }
-
+          - name: label
+            label: 버튼 글자
+            type: string
+          - name: url
+            label: 주소
+            type: string
+      - name: images
+        label: 사진
+        type: image
+        list: true
+      - name: featured
+        label: 홈 화면 주요 프로젝트로 보이기
+        type: boolean
+        default: false
+      - name: order
+        label: 홈 화면 순서 (작은 숫자가 위)
+        type: number
+      - name: homeTitle
+        label: 홈 화면 제목 (짧게)
+        type: string
+      - name: summary
+        label: 홈 화면 소개 문구 (2~3줄)
+        type: text
+      - name: body
+        label: 소개
+        type: rich-text
   - name: pages
     label: 📄 소개·후원·영문 페이지
     type: collection
     path: src/content/pages
     view:
-      fields: [title]
+      fields:
+        - title
       primary: title
     fields:
-      - { name: title, label: 제목, type: string }
-      - { name: eyebrow, label: 작은 머리글, type: string }
-      - { name: lead, label: 한 줄 소개, type: string }
+      - name: title
+        label: 제목
+        type: string
+      - name: eyebrow
+        label: 작은 머리글
+        type: string
+      - name: lead
+        label: 한 줄 소개
+        type: string
       - name: history
         label: 연혁 (위가 최신)
         type: object
         list: true
         fields:
-          - { name: year, label: 연도, type: string }
-          - { name: text, label: 내용, type: string }
-      - { name: body, label: 본문, type: rich-text }
+          - name: year
+            label: 연도
+            type: string
+          - name: text
+            label: 내용
+            type: string
+      - name: blocks
+        label: 본문 아래 덧붙일 블록 (선택)
+        type: block
+        list: true
+        blockKey: type
+        blocks: *ref_4
+      - name: body
+        label: 본문
+        type: rich-text
+  - name: custom
+    label: 🧱 새 페이지 만들기
+    type: collection
+    path: src/content/custom
+    filename: '{primary}.md'
+    view:
+      fields:
+        - title
+        - draft
+      primary: title
+    fields:
+      - name: title
+        label: 페이지 제목
+        type: string
+        required: true
+      - name: description
+        label: 검색·공유용 한 줄 설명
+        type: string
+      - name: draft
+        label: 공개하지 않음 (작성 중)
+        type: boolean
+      - name: showTitle
+        label: 위쪽에 제목 보이기
+        type: boolean
+        default: true
+      - name: eyebrow
+        label: 제목 아래 작은 글자 (영문 부제)
+        type: string
+      - name: lead
+        label: 한 줄 소개
+        type: string
+      - name: blocks
+        label: 페이지 블록
+        type: block
+        list: true
+        blockKey: type
+        blocks: *ref_4

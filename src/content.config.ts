@@ -52,7 +52,22 @@ const pages = defineCollection({
     eyebrow: opt,
     lead: opt,
     history: list(z.object({ year: str(), text: str() })),
+    blocks: z.any().optional(),   // 페이지 아래에 덧붙이는 블록
   }),
 });
 
-export const collections = { activities, notices, pages };
+// 관리자가 직접 만드는 새 페이지 (블록으로 구성)
+const custom = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/custom' }),
+  schema: z.object({
+    title: str('(제목 없음)'),
+    description: opt,
+    draft: bool,
+    showTitle: z.any().transform((v): boolean => v !== false && v !== 'false'),
+    eyebrow: opt,
+    lead: opt,
+    blocks: z.any().optional(),
+  }),
+});
+
+export const collections = { activities, notices, pages, custom };

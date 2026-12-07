@@ -47,6 +47,12 @@ function check(fields, data, file, where) {
       const wi = f.list ? `${w}[${i}]` : w;
       const t = f.type || 'string';
       if (t === 'object') return check(f.fields || [], x, file, `${wi}.`);
+      if (t === 'block') {
+        const key = f.blockKey || '_block';
+        const def = (f.blocks || []).find((b) => b.name === x?.[key]);
+        if (!def) return err(file, `'${wi}' 블록 종류 '${x?.[key]}' 가 편집기 설정에 없습니다.`);
+        return check([{ name: key, type: 'string' }, ...(def.fields || [])], x, file, `${wi}.`);
+      }
       if (empty(x)) return;
       if (t === 'image' || t === 'file') {
         if (typeof x !== 'string' || !x.startsWith(mediaOut + '/') || x.slice(mediaOut.length + 1).includes('/'))
@@ -61,7 +67,7 @@ function check(fields, data, file, where) {
       } else if (t === 'select') {
         const ok = (f.options?.values || []).map((o) => (typeof o === 'object' ? o.value : o));
         if (!ok.includes(x)) err(file, `'${wi}' 값 '${x}' 가 선택지(${ok.join(', ')})에 없습니다.`);
-      } else if (t === 'string' || t === 'text') {
+      } else if (t === 'string' || t === 'text' || t === 'code') {
         if (typeof x !== 'string') err(file, `'${wi}' 는 글자여야 합니다 (지금: ${JSON.stringify(x)}).`);
       }
     });

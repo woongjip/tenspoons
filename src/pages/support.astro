@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { getEntry, render } from 'astro:content';
+import Blocks from '../components/Blocks.astro';
 import { site } from '../lib/site';
 const page = (await getEntry('pages', 'support'))!;
 const { Content } = await render(page);
@@ -22,6 +23,7 @@ const { Content } = await render(page);
     <p>영수증 발급을 원하시면 <a href="/notice/2022-01-07-receipt-form">기부금 영수증 신청서</a>를 작성해 <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>로 보내주세요. 12월 31일까지 보내주신 기부 내역은 다음 해 1월 중순 국세청 연말정산간소화서비스에 자동으로 반영됩니다.</p>
     <p>해외에서 후원하시는 경우: NONGHYUP BANK, SWIFT NACFKRSEXXX, Account 301-0256-6062-11, Ten Spoons Association, Inc.</p>
   </div></section>
+  <Blocks blocks={page.data.blocks} />
 </Base>
 <style>
   .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }

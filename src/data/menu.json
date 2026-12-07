@@ -1,0 +1,35 @@
+{
+  "main": [
+    { "label": "단체 소개", "url": "", "children": [
+      { "label": "텐스푼 소개", "url": "/about" },
+      { "label": "연혁", "url": "/about#history" },
+      { "label": "오시는 길", "url": "/about#contact" }
+    ] },
+    { "label": "프로젝트", "url": "", "children": [
+      { "label": "축제", "url": "/festival" },
+      { "label": "공연 제작", "url": "/production" },
+      { "label": "워크숍", "url": "/workshop" },
+      { "label": "전시·상영·마켓", "url": "/projects" },
+      { "label": "영상", "url": "/video" }
+    ] },
+    { "label": "공지·공시", "url": "", "children": [
+      { "label": "공지사항", "url": "/notice" },
+      { "label": "공익법인 공시", "url": "/notice#disclosure" }
+    ] },
+    { "label": "후원", "url": "", "children": [
+      { "label": "후원하기", "url": "/support" },
+      { "label": "기부금 영수증", "url": "/support#receipt" }
+    ] }
+  ],
+  "footer": [
+    { "label": "춘천공연예술제", "url": "https://ccaf.or.kr" },
+    { "label": "YouTube", "url": "https://www.youtube.com/user/chuncheonartsfest" },
+    { "label": "공익법인 공시", "url": "/notice#disclosure" },
+    { "label": "후원하기", "url": "/support" }
+  ],
+  "en": [
+    { "label": "About", "url": "/en" },
+    { "label": "History", "url": "/en#history" },
+    { "label": "Support", "url": "/en#support" }
+  ]
+}
