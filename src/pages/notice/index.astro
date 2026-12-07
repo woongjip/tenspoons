@@ -1,14 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHead from '../../components/PageHead.astro';
+import PageTop from '../../components/PageTop.astro';
+import Blocks from '../../components/Blocks.astro';
+import { getEntry as getPageEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { fmtDate } from '../../lib/util';
 const all = (await getCollection('notices')).sort((a, b) => Number(b.data.pinned) - Number(a.data.pinned) || +b.data.date - +a.data.date);
 const disclosures = all.filter((n) => n.data.category === '공시');
 const others = all.filter((n) => n.data.category !== '공시');
+const pageEntry = await getPageEntry('pages', 'notice');
 ---
-<Base title="공지사항">
-  <PageHead eyebrow="Notice" title="공지사항" />
+<Base title={pageEntry?.data.title || '공지사항'}>
+  <PageTop page={pageEntry} eyebrow="Notice" title="공지사항" />
   <section class="section"><div class="wrap">
     <ul class="list">
       {others.map((n) => <li><a href={`/notice/${n.id}`}><span class="t">{n.data.pinned && <span class="badge pin">공지</span>}<span class="badge">{n.data.category}</span>{n.data.title}</span><span class="d">{fmtDate(n.data.date)}</span></a></li>)}
@@ -20,4 +23,5 @@ const others = all.filter((n) => n.data.category !== '공시');
       {disclosures.map((n) => <li><a href={`/notice/${n.id}`}><span class="t">{n.data.title}</span><span class="d">{fmtDate(n.data.date)}</span></a></li>)}
     </ul>
   </div></section>
+  <Blocks blocks={pageEntry?.data.blocks} />
 </Base>

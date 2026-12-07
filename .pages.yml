@@ -813,7 +813,7 @@ content:
         label: 소개
         type: rich-text
   - name: pages
-    label: 📄 소개·후원·영문 페이지
+    label: 📄 페이지 글 (소개·축제·공연·워크숍·전시·영상·공지·후원·영문)
     type: collection
     path: src/content/pages
     view:
@@ -831,7 +831,7 @@ content:
         label: 한 줄 소개
         type: string
       - name: history
-        label: 연혁 (위가 최신)
+        label: 연혁 (위가 최신 — 단체 소개·영문 페이지에서만 보임)
         type: object
         list: true
         fields:

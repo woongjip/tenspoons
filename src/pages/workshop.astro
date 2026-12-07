@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import PageTop from '../components/PageTop.astro';
+import Blocks from '../components/Blocks.astro';
+import { getEntry as getPageEntry } from 'astro:content';
 import ActivityList from '../components/ActivityList.astro';
+const pageEntry = await getPageEntry('pages', 'workshop');
 ---
-<Base title="워크숍" description="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다.">
-  <PageHead eyebrow="Workshop" title="워크숍" lead="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다." />
+<Base title={pageEntry?.data.title || '워크숍'} description="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다.">
+  <PageTop page={pageEntry} eyebrow="Workshop" title="워크숍" lead="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다." />
   <section class="section"><div class="wrap">
     <ActivityList categories={['workshop']} />
   </div></section>
+  <Blocks blocks={pageEntry?.data.blocks} />
 </Base>

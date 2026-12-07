@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import PageTop from '../components/PageTop.astro';
+import Blocks from '../components/Blocks.astro';
+import { getEntry as getPageEntry } from 'astro:content';
 import ActivityList from '../components/ActivityList.astro';
+const pageEntry = await getPageEntry('pages', 'video');
 ---
-<Base title="영상" description="공연예술을 영상으로 집까지 배달합니다.">
-  <PageHead eyebrow="Video" title="영상" lead="공연예술을 영상으로 집까지 배달합니다." />
+<Base title={pageEntry?.data.title || '영상'} description="공연예술을 영상으로 집까지 배달합니다.">
+  <PageTop page={pageEntry} eyebrow="Video" title="영상" lead="공연예술을 영상으로 집까지 배달합니다." />
   <section class="section"><div class="wrap">
     <ActivityList categories={['video']} />
   </div></section>
+  <Blocks blocks={pageEntry?.data.blocks} />
 </Base>

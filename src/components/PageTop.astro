@@ -1,0 +1,13 @@
+---
+// 고정 페이지 위쪽: 관리자 편집기 '📄 페이지 글'에서 고친 제목·소개·본문을 보여준다
+import PageHead from './PageHead.astro';
+import { render, type CollectionEntry } from 'astro:content';
+interface Props { page?: CollectionEntry<'pages'>; title: string; eyebrow?: string; lead?: string }
+const { page, title, eyebrow, lead } = Astro.props;
+const d = page?.data;
+const hasBody = !!page?.body?.trim();
+const Content = hasBody ? (await render(page!)).Content : null;
+---
+<PageHead eyebrow={d?.eyebrow ?? eyebrow} title={d?.title || title} lead={d?.lead ?? lead} />
+{Content && <section class="wrap narrow intro"><div class="prose"><Content /></div></section>}
+<style>.intro { margin-bottom: 48px; } .intro .prose { margin: 0 auto; }</style>

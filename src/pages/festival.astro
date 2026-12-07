@@ -1,11 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
+import PageTop from '../components/PageTop.astro';
+import Blocks from '../components/Blocks.astro';
+import { getEntry as getPageEntry } from 'astro:content';
 import ActivityList from '../components/ActivityList.astro';
+const pageEntry = await getPageEntry('pages', 'festival');
 ---
-<Base title="축제" description="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다.">
-  <PageHead eyebrow="Festival" title="축제" lead="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다." />
+<Base title={pageEntry?.data.title || '축제'} description="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다.">
+  <PageTop page={pageEntry} eyebrow="Festival" title="축제" lead="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다." />
   <section class="section"><div class="wrap">
     <ActivityList categories={['festival']} />
   </div></section>
+  <Blocks blocks={pageEntry?.data.blocks} />
 </Base>
