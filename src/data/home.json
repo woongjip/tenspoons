@@ -1,16 +1,81 @@
 {
   "blocks": [
-    { "type": "hero", "image": "/images/61cd1d40db430_1920.jpg", "title": "한 수저씩 보태어 축제를 시작한 2002년의 여름을 기억하며\n공연예술을 위한 모두의 협력은 계속됩니다", "subtitle": "Ten Spoons Association, Inc.", "height": "large", "align": "center", "overlay": 40, "buttons": [] },
-    { "type": "heading", "title": "주요 프로젝트", "subtitle": "Main Project", "align": "center" },
-    { "type": "projects", "mode": "featured", "category": "", "limit": 6, "style": "split" },
-    { "type": "heading", "title": "더 많은 활동", "subtitle": "More Projects", "align": "center" },
-    { "type": "projects", "mode": "perCategory", "category": "", "limit": 4, "style": "grid" },
-    { "type": "buttons", "align": "center", "items": [ { "label": "모든 프로젝트 보기", "url": "/festival", "style": "outline" } ] },
-    { "type": "links", "items": [
-      { "title": "공익법인 공시", "text": "해마다 결산서류를 공개합니다", "url": "/notice#disclosure" },
-      { "title": "기부금 사용 내역", "text": "모금액과 쓰임을 투명하게 알립니다", "url": "/notice#disclosure" },
-      { "title": "후원하기", "text": "지정기부금단체 · 연말정산 소득공제", "url": "/support" }
-    ] },
-    { "type": "notices", "title": "공지사항", "count": 4 }
+    {
+      "image": "/images/61cd1d40db430_1920.jpg",
+      "title": "한 수저씩 보태어 축제를 시작한 2002년의 여름을 기억하며\n공연예술을 위한 모두의 협력은 계속됩니다",
+      "subtitle": "Ten Spoons Association, Inc. TEST",
+      "height": "large",
+      "align": "center",
+      "overlay": 40,
+      "hidden": false,
+      "type": "hero"
+    },
+    {
+      "title": "주요 프로젝트",
+      "subtitle": "Main Project",
+      "align": "center",
+      "hidden": false,
+      "type": "heading"
+    },
+    {
+      "mode": "featured",
+      "limit": 6,
+      "style": "split",
+      "hidden": false,
+      "type": "projects"
+    },
+    {
+      "title": "더 많은 활동",
+      "subtitle": "More Projects",
+      "align": "center",
+      "hidden": false,
+      "type": "heading"
+    },
+    {
+      "mode": "perCategory",
+      "limit": 4,
+      "style": "grid",
+      "hidden": false,
+      "type": "projects"
+    },
+    {
+      "items": [
+        {
+          "label": "모든 프로젝트 보기",
+          "url": "/festival",
+          "style": "outline"
+        }
+      ],
+      "align": "center",
+      "hidden": false,
+      "type": "buttons"
+    },
+    {
+      "items": [
+        {
+          "title": "공익법인 공시",
+          "text": "해마다 결산서류를 공개합니다",
+          "url": "/notice#disclosure"
+        },
+        {
+          "title": "기부금 사용 내역",
+          "text": "모금액과 쓰임을 투명하게 알립니다",
+          "url": "/notice#disclosure"
+        },
+        {
+          "title": "후원하기",
+          "text": "지정기부금단체 · 연말정산 소득공제",
+          "url": "/support"
+        }
+      ],
+      "hidden": false,
+      "type": "links"
+    },
+    {
+      "title": "공지사항",
+      "count": 4,
+      "hidden": false,
+      "type": "notices"
+    }
   ]
 }
