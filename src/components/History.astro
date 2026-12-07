@@ -1,0 +1,19 @@
+---
+interface Props { items: { year: string; text: string }[] }
+const groups: { year: string; items: string[] }[] = [];
+for (const h of Astro.props.items) {
+  const g = groups.at(-1);
+  if (g && g.year === h.year) g.items.push(h.text); else groups.push({ year: h.year, items: [h.text] });
+}
+---
+<ol class="hist">
+  {groups.map((g) => <li><span class="hy num">{g.year}</span><ul>{g.items.map((t) => <li>{t}</li>)}</ul></li>)}
+</ol>
+<style>
+  .hist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .hist > li { display: grid; grid-template-columns: 160px 1fr; gap: 16px 32px; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+  .hy { font-family: var(--display); font-size: 28px; line-height: 1.1; }
+  .hist ul { margin: 0; padding: 0; list-style: none; }
+  .hist ul li { padding: 2px 0; }
+  @media (max-width: 600px) { .hist > li { grid-template-columns: 1fr; gap: 4px; } }
+</style>

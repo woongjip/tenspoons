@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import History from '../../components/History.astro';
+import { getEntry, render } from 'astro:content';
+import { site } from '../../lib/site';
+const page = (await getEntry('pages', 'en'))!;
+const { Content } = await render(page);
+---
+<Base title="About" lang="en">
+  <PageHead eyebrow={page.data.eyebrow} title={page.data.title} lead={page.data.lead} />
+  <section class="section"><div class="wrap narrow prose"><Content /></div></section>
+  <section class="section" id="history"><div class="wrap">
+    <div class="section-head"><h2>History</h2></div>
+    <History items={page.data.history} />
+  </div></section>
+  <section class="section" id="support"><div class="wrap narrow prose">
+    <h2>Support</h2>
+    <p>Chuncheon Arts Festival began as a donation-based festival to which planners, artists and staff members donated their time and talent. You, the audience, can add the last spoon of rice to the bowl.</p>
+    <table>
+      <tbody>
+        <tr><td>Bank</td><td>NONGHYUP BANK, 120 Tongil-ro, Jung-gu, Seoul, Korea</td></tr>
+        <tr><td>SWIFT (BIC)</td><td>NACFKRSEXXX</td></tr>
+        <tr><td>Account No.</td><td>{site.donation.account}</td></tr>
+        <tr><td>Account holder</td><td>{site.nameEn}</td></tr>
+        <tr><td>Contact</td><td>+82 33 251 0545 · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></td></tr>
+      </tbody>
+    </table>
+    <p><a class="more" href={site.links.ccaf + '/en'} target="_blank" rel="noopener">Chuncheon Arts Festival</a></p>
+  </div></section>
+</Base>

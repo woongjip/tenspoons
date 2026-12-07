@@ -1,0 +1,25 @@
+{
+  "name": "사단법인 텐스푼",
+  "nameEn": "Ten Spoons Association, Inc.",
+  "slogan": "한 수저씩 보태어 축제를 시작한 2002년의 여름을 기억하며\n공연예술을 위한 모두의 협력은 계속됩니다",
+  "heroImage": "/images/61d2801e462a8_1920.jpeg",
+  "heroCaption": "춘천공연예술제",
+  "contact": {
+    "address": "24232 강원특별자치도 춘천시 후석로420번길 7, 춘천하이테크타워 511호",
+    "addressEn": "Room 511, Chuncheon Hi-Tech Tower, 7 Huseok-ro 420beon-gil, Chuncheon, Gangwon, Korea 24232",
+    "phone": "033-251-0545",
+    "email": "ten_spoons@naver.com",
+    "bizNo": "446-82-00347"
+  },
+  "donation": {
+    "bank": "농협",
+    "account": "301-0256-6062-11",
+    "holder": "사단법인 텐스푼",
+    "receiptForm": "/images/notice-donation-receipt-form.hwp"
+  },
+  "links": {
+    "ccaf": "https://ccaf.or.kr",
+    "youtube": "https://www.youtube.com/user/chuncheonartsfest",
+    "helloArtbook": "https://helloproject.online"
+  }
+}

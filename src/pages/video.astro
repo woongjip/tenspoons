@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ActivityList from '../components/ActivityList.astro';
+---
+<Base title="영상" description="공연예술을 영상으로 집까지 배달합니다.">
+  <PageHead eyebrow="Video" title="영상" lead="공연예술을 영상으로 집까지 배달합니다." />
+  <section class="section"><div class="wrap">
+    <ActivityList categories={['video']} />
+  </div></section>
+</Base>

@@ -1,0 +1,9 @@
+---
+interface Props { images: string[]; alt: string }
+const { images, alt } = Astro.props;
+---
+{images.length > 0 && (
+  <div class="gallery" tabindex="0" aria-label={`${alt} 사진`}>
+    {images.map((src, i) => <img src={src} alt={`${alt} ${i + 1}`} loading="lazy" decoding="async" />)}
+  </div>
+)}

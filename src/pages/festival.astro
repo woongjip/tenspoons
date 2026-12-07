@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ActivityList from '../components/ActivityList.astro';
+---
+<Base title="축제" description="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다.">
+  <PageHead eyebrow="Festival" title="축제" lead="2002년 춘천무용축제에서 시작해 춘천공연예술제로 이어지는 십시일반의 축제를 만듭니다." />
+  <section class="section"><div class="wrap">
+    <ActivityList categories={['festival']} />
+  </div></section>
+</Base>

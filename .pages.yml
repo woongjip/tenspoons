@@ -1,0 +1,131 @@
+# Pages CMS 설정 (https://app.pagescms.org 또는 tenspoons.kr/admin 에서 편집)
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: settings
+    label: ⚙️ 기본 정보 (연락처·후원 계좌·첫 화면)
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: 법인명, type: string }
+      - { name: nameEn, label: 영문 법인명, type: string }
+      - { name: slogan, label: 첫 화면 문구 (두 줄, 줄바꿈으로 구분), type: text }
+      - { name: heroImage, label: 첫 화면 사진, type: image }
+      - { name: heroCaption, label: 첫 화면 사진 설명, type: string }
+      - name: contact
+        label: 연락처
+        type: object
+        fields:
+          - { name: address, label: 주소, type: string }
+          - { name: addressEn, label: 영문 주소, type: string }
+          - { name: phone, label: 전화, type: string }
+          - { name: email, label: 이메일, type: string }
+          - { name: bizNo, label: 사업자등록번호, type: string }
+      - name: donation
+        label: 후원 계좌
+        type: object
+        fields:
+          - { name: bank, label: 은행, type: string }
+          - { name: account, label: 계좌번호, type: string }
+          - { name: holder, label: 예금주, type: string }
+          - { name: receiptForm, label: 기부금 영수증 신청서 파일, type: file }
+      - name: links
+        label: 링크
+        type: object
+        fields:
+          - { name: ccaf, label: 춘천공연예술제 홈페이지, type: string }
+          - { name: youtube, label: 유튜브, type: string }
+          - { name: helloArtbook, label: Hello 프로젝트 아트북, type: string }
+
+  - name: notices
+    label: 📢 공지사항·공시
+    type: collection
+    path: src/content/notices
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: date, label: 게시일, type: date, required: true }
+      - { name: pinned, label: 상단 고정, type: boolean, default: false }
+      - name: category
+        label: 분류
+        type: select
+        description: "'공시'를 고르면 공지사항 아래 '공익법인 공시' 목록에 따로 모입니다"
+        options:
+          values: [공지, 공시, 모집, 후원]
+      - name: attachments
+        label: 첨부파일
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 파일 이름 (화면에 보이는 이름), type: string }
+          - { name: file, label: 파일, type: file }
+      - { name: body, label: 본문, type: rich-text }
+
+  - name: activities
+    label: 🎭 활동 (축제·공연·워크숍·전시·영상)
+    type: collection
+    path: src/content/activities
+    filename: "{fields.category}-{fields.year}-{primary}.md"
+    view:
+      fields: [title, category, year]
+      primary: title
+      default: { sort: sort, order: desc }
+    fields:
+      - name: category
+        label: 분류
+        type: select
+        required: true
+        options:
+          values:
+            - { value: festival, label: 축제 }
+            - { value: production, label: 공연 제작 }
+            - { value: workshop, label: 워크숍 }
+            - { value: exhibition, label: 전시 }
+            - { value: film, label: 영화 상영 }
+            - { value: market, label: 마켓 }
+            - { value: video, label: 영상 }
+      - { name: year, label: 연도 (표시용 — 예 2023 / 2019-2021 / 2002-현재), type: string, required: true }
+      - { name: sort, label: 정렬용 연도 (숫자, 큰 숫자가 위), type: number }
+      - { name: title, label: 제목, type: string, required: true }
+      - { name: kind, label: 종류 (예 연극, 무용, 장애인창작공연예술워크숍), type: string }
+      - { name: credit, label: 연출·안무·참여 예술가, type: string }
+      - { name: venue, label: 장소, type: string }
+      - { name: award, label: 수상·선정, type: string }
+      - name: links
+        label: 링크 버튼
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 버튼 글자, type: string }
+          - { name: url, label: 주소, type: string }
+      - { name: images, label: 사진, type: image, list: true }
+      - { name: featured, label: 홈 화면에 강조, type: boolean, default: false }
+      - { name: body, label: 소개, type: rich-text }
+
+  - name: pages
+    label: 📄 소개·후원·영문 페이지
+    type: collection
+    path: src/content/pages
+    view:
+      fields: [title]
+      primary: title
+    fields:
+      - { name: title, label: 제목, type: string }
+      - { name: eyebrow, label: 작은 머리글, type: string }
+      - { name: lead, label: 한 줄 소개, type: string }
+      - name: history
+        label: 연혁 (위가 최신)
+        type: object
+        list: true
+        fields:
+          - { name: year, label: 연도, type: string }
+          - { name: text, label: 내용, type: string }
+      - { name: body, label: 본문, type: rich-text }

@@ -1,0 +1,19 @@
+{
+  "name": "tenspoons",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "migrate-images": "node scripts/migrate-images.mjs",
+    "check": "node scripts/check-cms.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.3.2"
+  }
+}

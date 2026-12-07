@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import History from '../components/History.astro';
+import { getEntry, render } from 'astro:content';
+import { site } from '../lib/site';
+const page = (await getEntry('pages', 'about'))!;
+const { Content } = await render(page);
+const map = `https://map.naver.com/p/search/${encodeURIComponent('춘천하이테크타워')}`;
+---
+<Base title="단체 소개">
+  <PageHead eyebrow={page.data.eyebrow} title={page.data.title} lead={page.data.lead} />
+  <section class="section"><div class="wrap two">
+    <div class="prose"><Content /></div>
+    <aside class="pillars">
+      <a href="/festival"><span class="chip">Festival</span><strong>십시일반 공연예술축제</strong></a>
+      <a href="/production"><span class="chip">Production</span><strong>연극, 무용, 음악 공연 제작</strong></a>
+      <a href="/workshop"><span class="chip">Workshop</span><strong>시민 참여 워크숍</strong></a>
+    </aside>
+  </div></section>
+  <section class="section" id="history"><div class="wrap">
+    <div class="section-head"><h2>연혁</h2></div>
+    <History items={page.data.history} />
+  </div></section>
+  <section class="section" id="contact"><div class="wrap">
+    <div class="section-head"><h2>오시는 길</h2></div>
+    <dl class="contact">
+      <dt>주소</dt><dd>{site.contact.address} <a class="more" href={map} target="_blank" rel="noopener">네이버 지도</a></dd>
+      <dt>전화</dt><dd><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a></dd>
+      <dt>이메일</dt><dd><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></dd>
+    </dl>
+  </div></section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .pillars { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
+  .pillars a { display: flex; flex-direction: column; gap: 4px; padding: 22px 0; border-bottom: 1px solid var(--hair); text-decoration: none; }
+  .pillars strong { font-family: var(--serif-ko); font-weight: 600; font-size: 24px; letter-spacing: -0.03em; }
+  .pillars a:hover strong { text-decoration: underline; }
+  .contact { display: grid; grid-template-columns: 120px 1fr; margin: 0; border-top: 1px solid var(--line); }
+  .contact dt, .contact dd { margin: 0; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .contact dt { font-weight: 700; }
+  .contact .more { margin-left: 12px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>

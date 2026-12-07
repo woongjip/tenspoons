@@ -1,0 +1,8 @@
+---
+// 사단법인 텐스푼 공식 로고 (가로형). 원본 AI → SVG. 변형 금지.
+// variant: color(밝은 바탕) · w(어두운 바탕: 글자 흰색) · ww(전체 흰색)
+interface Props { class?: string; variant?: 'color' | 'w' | 'ww' }
+const { class: cls, variant = 'color' } = Astro.props;
+const src = variant === 'color' ? '/brand/tenspoons-h.svg' : `/brand/tenspoons-h-${variant}.svg`;
+---
+<img class:list={['tp-logo', cls]} src={src} alt="사단법인 텐스푼 Ten Spoons Association" width="509" height="93" />

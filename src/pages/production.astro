@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ActivityList from '../components/ActivityList.astro';
+---
+<Base title="공연 제작" description="연극, 무용, 음악 공연을 직접 제작합니다.">
+  <PageHead eyebrow="Production" title="공연 제작" lead="연극, 무용, 음악 공연을 직접 제작합니다." />
+  <section class="section"><div class="wrap">
+    <ActivityList categories={['production']} />
+  </div></section>
+</Base>

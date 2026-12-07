@@ -1,0 +1,139 @@
+---
+import '../styles/global.css';
+import { NAV_KO, NAV_EN } from '../components/Nav';
+import { site } from '../lib/site';
+import Logo from '../components/Logo.astro';
+
+interface Props { title?: string; description?: string; image?: string; lang?: 'ko' | 'en' }
+const { title, description, image, lang = 'ko' } = Astro.props;
+const siteName = lang === 'en' ? site.nameEn : site.name;
+const fullTitle = title ? `${title} | ${siteName}` : `${site.name} ${site.nameEn}`;
+const desc = description ?? (lang === 'en'
+  ? 'Ten Spoons Association produces performing arts festivals, productions and workshops in Chuncheon, Korea, in the spirit of "ten spoons make a bowl".'
+  : '십시일반의 정신으로 춘천공연예술제와 공연·워크숍·전시를 만드는 사단법인 텐스푼 홈페이지입니다.');
+const ogImage = new URL(image ?? site.heroImage, Astro.site).toString();
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'NGO', name: site.name, alternateName: site.nameEn, url: 'https://tenspoons.kr',
+  logo: 'https://tenspoons.kr/brand/tenspoons-h.svg', email: site.contact.email, telephone: '+82-33-251-0545',
+  address: { '@type': 'PostalAddress', streetAddress: '후석로420번길 7, 춘천하이테크타워 511호', addressLocality: '춘천시', addressRegion: '강원특별자치도', postalCode: '24232', addressCountry: 'KR' },
+  sameAs: ['https://ccaf.or.kr'],
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={siteName} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:url" content={canonical} />
+  <meta name="theme-color" content="#0b2238" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@400;600&display=swap" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+</head>
+<body>
+  <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : '본문 바로가기'}</a>
+  <header class="site-header">
+    <div class="bar">
+      <a class="brand" href={lang === 'en' ? '/en' : '/'} aria-label={siteName}><Logo class="brand-logo" /></a>
+      <nav class="gnb" aria-label="주 메뉴">
+        {lang === 'ko' ? (
+          <ul>
+            {NAV_KO.map((g) => (
+              <li class="gnb-item">
+                <button class="gnb-top" aria-expanded="false">{g.label}</button>
+                <ul class="gnb-sub">
+                  {g.items.map((i) => <li><a href={i.href} aria-current={isActive(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <ul class="gnb-flat">
+            {NAV_EN.map((i) => <li><a class="gnb-top" href={i.href}>{i.label}</a></li>)}
+          </ul>
+        )}
+      </nav>
+      <div class="bar-actions">
+        <a class="lang" href={lang === 'en' ? '/' : '/en'} lang={lang === 'en' ? 'ko' : 'en'}>{lang === 'en' ? '한국어' : 'EN'}</a>
+        <a class="btn-ticket" href={site.links.ccaf} target="_blank" rel="noopener">{lang === 'en' ? 'Festival' : '춘천공연예술제'}</a>
+        <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <Logo class="footer-logo" variant="w" />
+      </div>
+      <div class="footer-contact">
+        <p>{lang === 'en' ? site.contact.addressEn : site.contact.address}</p>
+        <p><a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a> · <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+        <p>{lang === 'en' ? 'Business Registration No.' : '사업자등록번호'} {site.contact.bizNo}</p>
+      </div>
+      <ul class="footer-social">
+        <li><a href={site.links.ccaf} target="_blank" rel="noopener">{lang === 'en' ? 'Chuncheon Arts Festival' : '춘천공연예술제'}</a></li>
+        <li><a href={site.links.youtube} target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="/notice#disclosure">{lang === 'en' ? 'Public disclosure' : '공익법인 공시'}</a></li>
+        <li><a href="/support">{lang === 'en' ? 'Support us' : '후원하기'}</a></li>
+      </ul>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© {site.name} {site.nameEn}</span>
+      <span><a href="/privacy">개인정보처리방침</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.querySelector('.site-header')!;
+    const toggle = document.querySelector('.menu-toggle')!;
+    toggle.addEventListener('click', () => {
+      const open = header.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll<HTMLButtonElement>('.gnb-top[aria-expanded]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const li = b.parentElement!;
+        const was = li.classList.contains('show');
+        document.querySelectorAll('.gnb-item.show').forEach((x) => { x.classList.remove('show'); x.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
+        if (!was) { li.classList.add('show'); b.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+    document.addEventListener('click', (e) => {
+      if (!(e.target as Element).closest('.gnb-item')) document.querySelectorAll('.gnb-item.show').forEach((x) => x.classList.remove('show'));
+    });
+    document.querySelectorAll('.gnb a').forEach((a) => a.addEventListener('click', () => { header.classList.remove('open'); document.body.style.overflow = ''; }));
+    // 이미지 이전 전 미리보기용: 로컬 /images 가 없으면 기존 QUV CDN 원본을 보여줌
+    document.querySelectorAll<HTMLImageElement>('img[src^="/images/"]').forEach((img) => {
+      const fallback = () => {
+        if (img.dataset.fb) return; img.dataset.fb = '1';
+        const p = img.getAttribute('src')!.replace('/images/', '');
+        img.src = p.startsWith('board-') ? `https://cdn.quv.kr/k98f4jfwc/board/image/${p.slice(6)}` : `https://cdn.quv.kr/k98f4jfwc/up/${p}`;
+      };
+      if (img.complete && img.naturalWidth === 0) fallback(); else img.addEventListener('error', fallback);
+    });
+  </script>
+</body>
+</html>

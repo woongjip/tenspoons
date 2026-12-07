@@ -1,0 +1,40 @@
+---
+// 활동 아카이브: 연도별 행 — 왼쪽 연도, 오른쪽 제목·설명·사진
+import { getCollection, render } from 'astro:content';
+import Gallery from './Gallery.astro';
+interface Props { categories: string[] }
+const { categories } = Astro.props;
+const items = (await getCollection('activities', (a) => categories.includes(a.data.category)))
+  .sort((a, b) => b.data.sort - a.data.sort || a.id.localeCompare(b.id));
+const rendered = await Promise.all(items.map(async (a) => ({ a, Content: (await render(a)).Content })));
+---
+<ol class="acts">
+  {rendered.map(({ a, Content }) => (
+    <li class="act" id={a.id}>
+      <p class="act-year num">{a.data.year}</p>
+      <div class="act-main">
+        {a.data.kind && <p class="chip">{a.data.kind}</p>}
+        <h2 class="act-title">{a.data.title}</h2>
+        {(a.data.credit || a.data.venue) && <p class="act-meta">{[a.data.credit, a.data.venue].filter(Boolean).join(' · ')}</p>}
+        {a.data.award && <p class="act-award">{a.data.award}</p>}
+        <div class="prose act-body"><Content /></div>
+        {a.data.links.length > 0 && <p class="act-links">{a.data.links.map((l) => <a class="more" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>}
+        <Gallery images={a.data.images} alt={a.data.title} />
+      </div>
+    </li>
+  ))}
+</ol>
+<style>
+  .acts { list-style: none; margin: 0; padding: 0; }
+  .act { display: grid; grid-template-columns: 180px 1fr; gap: 24px clamp(24px, 4vw, 64px); padding: clamp(40px, 5vw, 72px) 0; border-top: 1px solid var(--hair); }
+  .act:first-child { border-top: 0; padding-top: 0; }
+  .act-year { font-family: var(--display); font-size: clamp(28px, 3vw, 44px); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+  .act-main { min-width: 0; }
+  .act-title { font-size: clamp(24px, 2.4vw, 34px); margin: 6px 0 10px; }
+  .act-meta { margin: 0 0 6px; font-weight: 600; color: var(--muted); }
+  .act-award { margin: 0 0 6px; font-weight: 700; color: var(--accent); }
+  .act-body { margin-top: 18px; }
+  .act-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 24px; }
+  .act .gallery { margin-top: 8px; }
+  @media (max-width: 760px) { .act { grid-template-columns: 1fr; gap: 8px; } }
+</style>

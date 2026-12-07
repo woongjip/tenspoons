@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../lib/site';
+import { fmtDate } from '../lib/util';
+const acts = await getCollection('activities');
+const ccaf = acts.find((a) => a.id === 'festival-ccaf');
+const hello = acts.filter((a) => a.data.category === 'workshop' && /Hello/.test(a.data.title)).sort((a, b) => b.data.sort - a.data.sort)[0];
+const prod = acts.filter((a) => a.data.category === 'production').sort((a, b) => b.data.sort - a.data.sort)[0];
+const notices = (await getCollection('notices')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 5);
+const cards = [
+  { label: 'Festival', title: '춘천공연예술제', text: '매년 8월 춘천의 주요 공연장에서 여는 순수 공연예술축제. 2002년 춘천무용축제로 시작했습니다.', img: ccaf?.data.images[0], href: site.links.ccaf, ext: true },
+  { label: 'Workshop', title: 'Hello 프로젝트', text: '장애인의 예술 창작을 위한 공동제작 워크숍. 발표회와 배리어프리 전시로 이어지고 있습니다.', img: hello?.data.images[0], href: '/workshop', ext: false },
+  { label: 'Production', title: '공연 제작', text: '이효석 3부작 <메밀꽃 필 무렵>, <산협>을 비롯한 연극·무용·음악 공연을 만듭니다.', img: prod?.data.images[0], href: '/production', ext: false },
+];
+const [l1, l2] = site.slogan.split('\n');
+---
+<Base>
+  <section class="hero">
+    <img class="hero-img" src={site.heroImage} alt={site.heroCaption} fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow">Ten Spoons Association, Inc.</p>
+      <h1>{l1}<br /><span>{l2}</span></h1>
+      <div class="btns">
+        <a class="btn light" href="/about">텐스푼 소개</a>
+        <a class="btn ghost-light" href={site.links.ccaf} target="_blank" rel="noopener">춘천공연예술제</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>주요 사업</h2><a class="more" href="/festival">활동 전체 보기</a></div>
+    <div class="cards">
+      {cards.map((c) => (
+        <a class="card" href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined}>
+          <div class="card-img">{c.img && <img src={c.img} alt="" loading="lazy" />}</div>
+          <span class="chip">{c.label}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text}</p>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="section spirit"><div class="wrap narrow">
+    <p class="eyebrow">十匙一飯</p>
+    <p class="big">무대 스태프는 기술과 장비를, 기획자는 공연기획을, 홍보 전문가는 홍보를, 공연단체는 무대를 채울 공연을. 각자 한 숟가락씩 보태 만든 축제가 텐스푼의 시작입니다.</p>
+    <div class="btns"><a class="btn light" href="/support">후원하기</a></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><h2>공지사항</h2><a class="more" href="/notice">전체 보기</a></div>
+    <ul class="list">
+      {notices.map((n) => <li><a href={`/notice/${n.id}`}><span class="t">{n.data.title}</span><span class="d">{fmtDate(n.data.date)}</span></a></li>)}
+    </ul>
+  </div></section>
+</Base>
+<style>
+  .hero { position: relative; min-height: min(78vh, 760px); display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: var(--c-navy); }
+  .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,34,56,.15) 0%, rgba(11,34,56,.75) 100%); }
+  .hero-in { position: relative; padding-bottom: clamp(48px, 8vw, 104px); width: 100%; }
+  .hero h1 { font-size: clamp(28px, 3.8vw, 54px); max-width: 30ch; margin: 0; }
+  .hero h1 span { opacity: .85; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.4vw, 36px); }
+  .card { text-decoration: none; display: flex; flex-direction: column; gap: 6px; }
+  .card-img { aspect-ratio: 4/3; overflow: hidden; background: var(--c-navy); margin-bottom: 12px; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover img { transform: scale(1.04); }
+  .card h3 { font-family: var(--serif-ko); font-weight: 600; font-size: 28px; margin: 0; letter-spacing: -0.04em; }
+  .card p { margin: 0; color: color-mix(in srgb, var(--ink) 80%, var(--paper)); }
+  .card:hover h3 { text-decoration: underline; }
+  .spirit { background: var(--c-deep); color: #fff; }
+  .spirit .big { font-family: var(--serif-ko); font-size: clamp(22px, 2.6vw, 34px); line-height: 1.55; letter-spacing: -0.03em; margin: 0; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+</style>

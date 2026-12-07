@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ActivityList from '../components/ActivityList.astro';
+---
+<Base title="워크숍" description="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다.">
+  <PageHead eyebrow="Workshop" title="워크숍" lead="시민과 예술가, 장애인 예술가가 함께하는 참여형 워크숍입니다." />
+  <section class="section"><div class="wrap">
+    <ActivityList categories={['workshop']} />
+  </div></section>
+</Base>

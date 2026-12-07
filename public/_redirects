@@ -1,0 +1,15 @@
+/admin  https://app.pagescms.org/woongjip/tenspoons/main  302
+/admin/*  https://app.pagescms.org/woongjip/tenspoons/main  302
+# 기존 QUV 사이트 주소 → 새 주소 (검색엔진·외부 링크 보존)
+/about-eng        /en              301
+/production-eng   /en              301
+/workshop-eng     /en              301
+/video-eng        /en              301
+/projects-eng     /en              301
+/module/board/*   /notice          301
+/join             /                301
+/mypage           /                301
+/policy_service   /privacy         301
+/policy_privacy   /privacy         301
+/service          /about           301
+/contact          /about#contact   301
