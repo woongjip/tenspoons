@@ -3,6 +3,12 @@ category: "festival"
 year: "2023"
 sort: 2023
 title: "텐스푼 음악축제 Tenspoons Music Festival"
+images:
+  - "/images/65fa6cf1a11e7_1920.jpg"
+  - "/images/65fa6cf1afbe3_1920.jpg"
+  - "/images/65fa6cf1dcd67_1920.jpg"
+  - "/images/65fa6cf19779b_1920.jpg"
+  - "/images/65fa6cf1c24f5_1920.jpg"
 links:
   - label: "홈페이지 바로가기"
     url: "https://www.ccaf.or.kr/147"

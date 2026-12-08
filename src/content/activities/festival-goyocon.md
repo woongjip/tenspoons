@@ -7,11 +7,11 @@ links:
   - label: "홈페이지 바로가기"
     url: "https://goyocon.quv.kr/"
 images:
-  - "/images/65fa6cf1a11e7_1920.jpg"
-  - "/images/65fa6cf1afbe3_1920.jpg"
-  - "/images/65fa6cf1dcd67_1920.jpg"
-  - "/images/65fa6cf19779b_1920.jpg"
-  - "/images/65fa6cf1c24f5_1920.jpg"
+  - "/images/67f4999669109_1920.JPG"
+  - "/images/67f499b03c87e_1920.JPG"
+  - "/images/67f499c1670a7_1920.jpeg"
+  - "/images/67f499dcc272e_1920.JPG"
+  - "/images/67f499ee13191_1920.jpeg"
 featured: false
 ---
 마음의 고요를 만나는 고요콘서트.
