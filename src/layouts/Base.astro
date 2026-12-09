@@ -100,6 +100,9 @@ const jsonld = {
       <span>© {site.name} {site.nameEn}</span>
       <span><a href="/privacy">개인정보처리방침</a></span>
     </div>
+    {menu.agencies.length > 0 && (
+      <p class="wrap footer-agencies">{menu.agencies.map((l) => <a href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</p>
+    )}
   </footer>
 
   <script>

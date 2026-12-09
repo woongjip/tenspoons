@@ -246,3 +246,7 @@ details.faq .a p { margin: 0 0 .8em; }
 @media (max-width: 1080px) {
   .gnb-single .gnb-top { pointer-events: auto; color: var(--ink) !important; font-size: 19px; letter-spacing: 0; }
 }
+
+/* 푸터 관련 기관 링크 (공익법인 의무: 국민권익위·국세청·주무관청) — 일부러 아주 작고 흐리게 */
+.footer-agencies { margin: 10px auto 0; font-size: 10px; line-height: 1.4; opacity: .45; display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-agencies a { text-decoration: none; color: inherit; } .footer-agencies a:hover { text-decoration: underline; opacity: 1; }

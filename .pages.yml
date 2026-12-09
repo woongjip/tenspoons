@@ -175,6 +175,11 @@ content:
         type: object
         list: true
         fields: *ref_0
+      - name: agencies
+        label: 관련 기관 링크 (공익법인 의무 — 국민권익위·국세청·주무관청)
+        type: object
+        list: true
+        fields: *ref_0
       - name: en
         label: 영문 페이지 메뉴
         type: object

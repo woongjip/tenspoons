@@ -83,6 +83,7 @@ export const menu = {
   main: (Array.isArray(M.main) ? M.main : []).filter((x: any) => x && x.label)
     .map((x: any): MenuItem => ({ label: str(x.label), url: str(x.url), children: links(x.children) })),
   footer: links(M.footer),
+  agencies: links(M.agencies),
   en: links(M.en),
 };
 export const isExternal = (u: string) => /^https?:\/\//.test(u);
